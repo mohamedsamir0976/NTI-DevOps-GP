@@ -1,0 +1,7 @@
+---
+app_port: 3000
+db_host: db
+db_port: 5432
+db_user: appuser
+db_name: appdb
+app_dir: /opt/nti-app

@@ -1,0 +1,38 @@
+
+---
+- name: Install NGINX
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+
+- name: Configure NGINX reverse proxy
+  ansible.builtin.template:
+    src: nti-app.conf.j2
+    dest: /etc/nginx/sites-available/nti-app
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Enable application site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/nti-app
+    dest: /etc/nginx/sites-enabled/nti-app
+    state: link
+
+- name: Remove default NGINX site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Test NGINX configuration
+  ansible.builtin.command:
+    cmd: nginx -t
+  changed_when: false
+
+- name: Start and enable NGINX
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+  notify: Restart NGINX

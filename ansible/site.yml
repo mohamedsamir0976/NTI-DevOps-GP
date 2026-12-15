@@ -1,0 +1,12 @@
+---
+- name: Configure application servers
+  hosts: webservers
+  become: true
+
+  roles:
+    - common
+    - docker
+    - app
+    - nginx
+    - postgres_backup
+    - monitoring
